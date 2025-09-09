@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+
+    <header>
+        <h1>NutriTrack</h1>
+        <nav>
+            <button id="nav-dashboard" class="active">Hoy</button>
+            <button id="nav-progress">Progreso</button>
+            <button id="nav-profile">Perfil</button>
+        </nav>
+    </header>
+
+    <main id="app-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard">
+            <div class="progress-container">
+                <div class="progress-circle">
+                    <div class="progress-circle-inner">
+                        <span id="calories-consumed">0</span>
+                        <span class="label">de <span id="calories-goal">2000</span> kcal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="macros-summary">
+                <div class="macro">
+                    <span class="macro-label">Proteínas</span>
+                    <span id="protein-consumed">0g</span>
+                </div>
+                <div class="macro">
+                    <span class="macro-label">Carbs</span>
+                    <span id="carbs-consumed">0g</span>
+                </div>
+                <div class="macro">
+                    <span class="macro-label">Grasas</span>
+                    <span id="fat-consumed">0g</span>
+                </div>
+            </div>
+
+            <div id="food-list">
+                <h3>Comidas de Hoy</h3>
+                <ul id="today-food-list"></ul>
+            </div>
+        </section>
+
+        <!-- Progress Section (Initially Hidden) -->
+        <section id="progress" class="hidden">
+            <h2>Progreso Semanal</h2>
+            <p>Aquí se mostrarán gráficos de tu progreso en peso y consumo de calorías.</p>
+            <!-- Placeholder for charts -->
+        </section>
+
+        <!-- Profile Section (Initially Hidden) -->
+        <section id="profile" class="hidden">
+            <h2>Tu Perfil</h2>
+            <div class="profile-form">
+                <label for="goal-calories">Objetivo de Calorías Diarias:</label>
+                <input type="number" id="goal-calories-input" value="2000">
+                <button id="save-profile">Guardar Cambios</button>
+            </div>
+        </section>
+    </main>
+
+    <button id="add-food-btn" class="fab">+</button>
+
+    <!-- Add Food Modal -->
+    <div id="add-food-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Añadir Alimento</h2>
+            <form id="food-form">
+                <input type="text" id="food-name" placeholder="Nombre del alimento" required list="saved-foods-list">
+                <datalist id="saved-foods-list"></datalist>
+                <input type="number" id="food-calories" placeholder="Calorías" required>
+                <input type="number" id="food-protein" placeholder="Proteínas (g)">
+                <input type="number" id="food-carbs" placeholder="Carbohidratos (g)">
+                <input type="number" id="food-fat" placeholder="Grasas (g)">
+                <button type="submit">Añadir</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => console.log('ServiceWorker registrado con éxito:', registration.scope))
+                    .catch(error => console.log('Fallo en el registro de ServiceWorker:', error));
+            });
+        }
+    </script>
+
+</body>
+</html>
